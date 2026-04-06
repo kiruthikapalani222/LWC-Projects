@@ -1,0 +1,88 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 05-29-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+  <lightning-card title="Parent Component" style="background-color: #f19882;">
+    <div class="slds-p-around_medium">
+
+      <!-- Horizontal Grid: Name, Score, Team -->
+      <div class="slds-grid slds-gutters">
+        <div class="slds-col">
+          <lightning-input 
+            label="Player Name:" 
+            variant="label-stacked" 
+            value={playerName} 
+            onchange={handleNameChange} 
+            class="slds-text-color_error">
+          </lightning-input>
+        </div>
+        <div class="slds-col">
+          <lightning-input 
+            label="Score:" 
+            type="number" 
+            variant="label-stacked" 
+            value={score} 
+            onchange={handleScoreChange} 
+            class="slds-text-color_error">
+          </lightning-input>
+        </div>
+        <div class="slds-col">
+          <lightning-input 
+            label="Team:" 
+            variant="label-stacked" 
+            value={team} 
+            onchange={handleTeamChange} 
+            class="slds-text-color_error">
+          </lightning-input>
+        </div>
+      </div>
+
+      <!-- Centered checkbox -->
+      <div class="slds-align_absolute-center slds-m-top_medium">
+        <lightning-input 
+          type="checkbox" 
+          label="Add More" 
+          onchange={handleAddPlayer}>
+        </lightning-input>
+      </div>
+
+      <!-- Right aligned Top Scorer button -->
+      <div class="slds-grid slds-grid_align-end slds-m-top_medium">
+        <lightning-button 
+          label="TOP SCORER" 
+          title="Top Scorer" 
+          variant="brand" 
+          onclick={handleShowTopScorer} 
+          disabled={isDisabled}>
+        </lightning-button>
+      </div>
+    </div>
+
+    <!-- ✅ Add this section: Display All Players -->
+    <template if:true={players}>
+      <div class="slds-box slds-theme_default slds-m-around_medium">
+        <p class="slds-text-title_bold">All Players</p>
+        <template for:each={players} for:item="player">
+          <p key={players.name}> 
+            {player.name} - Score: {player.score}, Team: {player.team}
+          </p>
+        </template>
+      </div>
+    </template>
+
+    <!-- Child section -->
+    <div class="slds-box slds-theme_default slds-m-around_medium">
+      <p class="slds-text-title_bold">Child</p>
+      <template lwc:if={showTopScorer}>
+        <c-child-top-scorer players={players}></c-child-top-scorer>
+      </template>
+      <template lwc:else>
+        <p class="slds-text-color_weak">Player Name with Score</p>
+      </template>
+    </div>
+  </lightning-card>
+</template>

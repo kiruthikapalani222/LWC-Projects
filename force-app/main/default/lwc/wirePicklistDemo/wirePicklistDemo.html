@@ -1,0 +1,32 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 06-15-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card title="Record Type Based Picklist">
+        <div class="slds-m-around_medium">
+            <!-- Record Type Dropdown -->
+            <lightning-combobox
+                name="recordType"
+                label="Select Record Type Name"
+                value={selectedRecordTypeId}
+                placeholder="Select Record Type"
+                options={recordTypeOptions}
+                onchange={handleRecordTypeChange}>
+            </lightning-combobox>
+
+            <!-- Industry Picklist Dropdown -->
+            <lightning-combobox
+                name="industry"
+                label="Picklist related to Record Type"
+                value={selectedIndustry}
+                placeholder="Select Industry"
+                options={industryOptions}
+                onchange={handleIndustryChange}>
+            </lightning-combobox>
+        </div>
+    </lightning-card>
+</template>

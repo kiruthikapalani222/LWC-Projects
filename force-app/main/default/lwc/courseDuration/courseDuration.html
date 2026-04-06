@@ -1,0 +1,32 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 05-26-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card title="Course Duration Calculator" icon-name="custom:custom63">
+        <div class="slds-p-around_medium">
+            <lightning-input 
+                label="Total Course Duration (in days)" 
+                type="number" 
+                value={totalDays} 
+                onchange={handleTotalDaysChange}>
+            </lightning-input>
+
+            <lightning-input 
+                label="Remaining Days to Complete the Course" 
+                type="number" 
+                value={remainingDays} 
+                onchange={handleRemainingDaysChange}>
+            </lightning-input>
+
+            <div class="slds-m-top_medium">
+                <p><strong>Total Course Duration:</strong> {totalDays} days</p>
+                <p><strong>Number of Weeks to Complete the Course:</strong> {noOfWeeks} week(s)</p>
+                <p><strong>Remaining Days to Complete the Course:</strong> {remainingDays} day(s)</p>
+            </div>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,29 @@
+<!-- receiptModalForm.html -->
+<template>
+    <section role="dialog" class="slds-modal slds-fade-in-open slds-modal_medium">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 class="slds-text-heading_medium">New Receipt</h2>
+            </header>
+
+            <div class="slds-modal__content slds-p-around_medium">
+                <lightning-input label="Receipt ID" value={receiptId} onchange={handleChange} data-field="Receipt_ID__c"></lightning-input>
+                <lightning-input type="number" label="Amount" value={amount} onchange={handleChange} data-field="Amount__c"></lightning-input>
+                <lightning-combobox
+                    label="Mode of Payment"
+                    value={modeOfPay}
+                    options={modeOptions}
+                    onchange={handleChange}
+                    data-field="Mode_of_Pay__c">
+                </lightning-combobox>
+                <lightning-input type="date" label="Amount Paid Date" value={amountPaidDate} onchange={handleChange} data-field="Amount_Paid_Date__c"></lightning-input>
+            </div>
+
+            <footer class="slds-modal__footer">
+                <lightning-button variant="neutral" label="Cancel" onclick={handleCancel}></lightning-button>
+                <lightning-button variant="brand" label="Submit" onclick={handleSubmit} class="slds-m-left_small"></lightning-button>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

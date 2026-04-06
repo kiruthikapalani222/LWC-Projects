@@ -1,0 +1,44 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 05-30-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card title="child component">
+        <div class="slds-p-around_medium ">
+             <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 class="slds-text-heading_medium">Choose Your Favourite Monuments</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium">
+                <div class="slds-grid slds-gutters">
+                    <template for:each={monuments} for:item="monument">
+                        <div class="slds-col" key={monument.name}>
+                            <img src={monument.imageUrl} width="150" height="100" />
+                            <div class="slds-m-top_x-small">
+                                <lightning-input
+                                    type="checkbox"
+                                    label={monument.name}
+                                    checked={monument.selected}
+                                    data-name={monument.name}
+                                    onchange={handleCheckboxChange}>
+                                </lightning-input>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <footer class="slds-modal__footer">
+                <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+        </div>
+        </lightning-card>
+    
+</template>

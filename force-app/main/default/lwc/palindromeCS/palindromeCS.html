@@ -1,0 +1,32 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 05-21-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+  <lightning-card title="Palindrome Checker" icon-name="utility:check">
+        <div class="slds-p-around_medium">
+            <lightning-input
+                label="Enter text"
+                value={inputText}
+                onchange={handleInputChange}
+                placeholder="Type something..."
+            ></lightning-input>
+
+            <lightning-button
+                label="Check Palindrome"
+                variant="brand"
+                class="slds-m-top_small"
+                onclick={checkPalindrome}
+            ></lightning-button>
+
+            <template if:true={result}>
+             <div class={resultClass}>
+    {result}
+</div> 
+            </template>
+        </div>
+    </lightning-card>  
+</template>

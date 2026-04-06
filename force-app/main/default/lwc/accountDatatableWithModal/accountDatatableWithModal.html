@@ -1,0 +1,47 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 06-19-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card title="Accounts With Pagination & Modal">
+
+        <!-- Datatable -->
+        <lightning-datatable
+            key-field="Id"
+            data={paginatedData}
+            columns={columns}
+            onrowaction={handleRowAction}>
+        </lightning-datatable>
+
+        <!-- Pagination Controls -->
+        <div class="slds-m-around_medium">
+            <lightning-button label="Previous" onclick={handlePrev} disabled={isFirstPage}></lightning-button>
+            <lightning-button label="Next" onclick={handleNext} disabled={isLastPage} class="slds-m-left_small"></lightning-button>
+            <span class="slds-m-left_medium">Page {currentPage} of {totalPages}</span>
+        </div>
+
+        <!-- Modal -->
+        <template if:true={showModal}>
+            <section role="dialog" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-text-heading_medium">Account Details</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <p><strong>Name:</strong> {selectedRecord.Name}</p>
+                        <p><strong>Rating:</strong> {selectedRecord.Rating}</p>
+                        <p><strong>Phone:</strong> {selectedRecord.Phone}</p>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button variant="neutral" label="Close" onclick={closeModal}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+    </lightning-card>
+</template>

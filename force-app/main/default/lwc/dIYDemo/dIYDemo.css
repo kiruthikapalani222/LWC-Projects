@@ -1,0 +1,35 @@
+.bold {
+    color: black;
+    font-weight: bolder;
+    font-size: 1.5rem;
+}
+
+.colorgreen {
+    color: green;
+    font-style: italic;
+    font-size: medium;
+}
+
+.colorred {
+    color: red;
+    font-style: italic;
+    font-size: medium;
+}
+
+.backgroundcolorpink {
+    background-color: pink;
+    font-style: italic;
+    font-weight: 200;
+}
+
+.italic {
+    font-style: italic;
+}
+
+/* .blue-button {
+    --slds-c-button-brand-color-background: #0070d2;
+    --slds-c-button-brand-color-border: #0070d2;
+    --slds-c-button-brand-color-background-hover: #005fb2;
+    --slds-c-button-brand-color-border-hover: #005fb2;
+    --slds-c-button-text-color: #ffffff;
+} */

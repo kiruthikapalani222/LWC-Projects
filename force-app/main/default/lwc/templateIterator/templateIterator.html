@@ -1,0 +1,42 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 05-27-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <div class="slds-box slds-theme_shade">
+        <h2 class="slds-text-heading_medium slds-p-bottom_small">Master LWC with TOP 5 Concepts</h2>
+
+        <!-- Header row -->
+        <div class="slds-grid slds-border_bottom slds-p-around_x-small slds-text-title_bold slds-box slds-theme_shade slds-theme_alert-texture">
+            <div class="slds-col slds-size_1-of-2">Topics</div>
+            <div class="slds-col slds-size_1-of-2">Concepts</div>
+        </div>
+
+         <!-- Data rows using iterator -->
+        <template iterator:it={concepts}>
+            <div key={it.value.id} class="slds-grid slds-p-around_x-small slds-border_bottom">
+                <div class="slds-col slds-size_1-of-2">
+                    <span class="topic-style">{it.value.topic}</span>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <template if:true={it.value.isRich}>
+                        <span class="concept-style">
+                            <lightning-formatted-rich-text value={it.value.concept}></lightning-formatted-rich-text>
+                        </span>
+                    </template>
+                    <template if:false={it.value.isRich}>
+                        <span class="concept-style">{it.value.concept}</span>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+        <!-- Footer -->
+        <div class="slds-p-top_medium slds-text-align_center footer-style">
+            <p>©Copyrights <a href="https://www.ajskilldevelopment.com" target="_blank">www.ajskilldevelopment.com</a></p>
+        </div>
+    </div>
+</template>

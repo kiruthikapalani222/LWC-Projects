@@ -1,0 +1,30 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 05-21-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card title="DATA BINDING IN CSS">
+        <div class="slds-p-around_medium slds-text-align_center">
+            <div class={appliedClass}>
+                AJ SKILL DEVELOPMENT
+            </div>
+            <div class="slds-m-top_medium">
+                <lightning-input
+                    label="Enter Styling Class"
+                    value={styleInput}
+                    onchange={handleInputChange}
+                    placeholder="e.g., colorgreen, colorred, backgroundcolorpink, italic"
+                ></lightning-input>
+                <lightning-button
+                    label="Apply Styling"
+                    variant="brand"
+                    onclick={applyStyling}
+                    class="slds-m-top_small blue-button"
+                ></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

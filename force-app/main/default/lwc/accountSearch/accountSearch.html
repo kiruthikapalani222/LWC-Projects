@@ -1,0 +1,53 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 06-23-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card title="Account Search" icon-name="standard:account">
+
+        <div class="slds-p-around_medium">
+            <lightning-input 
+                label="Enter Account Name" 
+                value={searchKey} 
+                onchange={handleChange} 
+                placeholder="Type account name...">
+            </lightning-input>
+
+            <lightning-button 
+                label="SEARCH" 
+                variant="brand" 
+                onclick={handleSearch} 
+                class="slds-m-top_small">
+            </lightning-button>
+        </div>
+
+        <!-- Display Results or Message -->
+        <div class="slds-p-around_medium">
+            <template lwc:if={accountsFound}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={accounts}
+                    columns={columns}
+                ></lightning-datatable>
+            </template>
+
+            <template lwc:elseif={noResults}>
+                <div class="slds-text-align_center slds-text-color_weak">
+                    No accounts found for "{searchKey}"
+                </div>
+            </template>
+
+            <template lwc:else>
+                <template lwc:if={error}>
+                    <div class="slds-text-color_error">
+                        {error}
+                    </div>
+                </template>
+            </template>
+        </div>
+
+    </lightning-card>
+</template>

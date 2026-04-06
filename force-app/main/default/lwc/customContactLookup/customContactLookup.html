@@ -1,0 +1,27 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 06-18-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card title="Account Lookup on Contact" icon-name="standard:contact">
+        <div class="slds-m-around_medium">
+            <lightning-record-edit-form object-api-name="Contact" record-id={recordId}>
+                <lightning-input-field field-name="AccountId"
+                 onchange={handleAccountChange}></lightning-input-field>
+            </lightning-record-edit-form>
+        </div>
+
+        <div class="slds-m-around_medium slds-box">
+            <p class="slds-text-heading_small"><b>Address</b></p>
+            <template if:true={accountAddress}>
+                <p>{accountAddress}</p>
+            </template>
+            <template if:false={accountAddress}>
+                <p>No Address Found</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

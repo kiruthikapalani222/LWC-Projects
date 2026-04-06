@@ -1,0 +1,59 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 05-26-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+
+<template>
+    <lightning-card title="TEMPLATE LOOPING DIY">
+        <div class="slds-p-around_medium">
+                <lightning-input label="Lead name" type="text" id="leadName" placeholder="ENTER YOUR NAME" class="slds-input" value={leadName} onchange={handleInputChange} data-field="leadName" required></lightning-input> 
+            <lightning-input label="lead source" type="text" id="leadSource" placeholder="TYPE YOUR SOURCE" class="slds-input" value={leadSource} onchange={handleInputChange} data-field="leadSource" required></lightning-input>
+            <lightning-input  label ="annual revenue" type="number" id="annualRevenue" placeholder="TYPE YOUR REVENUE" class="slds-input" value={annualRevenue} onchange={handleInputChange} data-field="annualRevenue" required></lightning-input>       
+         <lightning-input label="email" type="email" id="email" placeholder="TYPE YOUR EMAIL ID" class="slds-input" value={email} onchange={handleInputChange} data-field="email" required> </lightning-input>
+
+            <!-- Buttons -->
+            <div class="slds-grid slds-gutters slds-m-around_medium">
+                <div class="slds-col">
+                    <lightning-button label="ADD" variant="brand" onclick={handleAdd}></lightning-button>
+                </div>
+                <div class="slds-col">
+                    <lightning-button label="CLEAR" variant="brand" onclick={handleClear}></lightning-button>
+                </div>
+                <div class="slds-col">
+                    <lightning-button label="DISPLAY" variant="brand" onclick={handleDisplay}></lightning-button>
+                </div>
+            </div>
+
+            <!-- Validation Message -->
+            <template if:true={showValidationError}>
+                <div class="slds-text-color_error slds-m-top_small">
+                    Please fill in all fields before adding a lead.
+                </div>
+            </template>
+
+            <!-- Display Leads -->
+            <template if:true={showLeads}>
+                <template if:true={leads.length}>
+                    <div class="slds-m-top_medium">
+                        <template for:each={leads} for:item="lead">
+                            <div key={lead.id} class="slds-box slds-m-bottom_small">
+                                <p><strong>Lead Name:</strong> {lead.leadName}</p>
+                                <p><strong>Lead Source:</strong> {lead.leadSource}</p>
+                                <p><strong>Annual Revenue:</strong> {lead.annualRevenue}</p>
+                                <p><strong>Email:</strong> {lead.email}</p>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+                <template if:false={leads.length}>
+                    <div class="slds-text-color_weak slds-m-top_small">
+                        NO LEADS ADDED YET
+                    </div>
+                </template>
+            </template>
+        </div>  
+    </lightning-card>   
+</template>

@@ -1,0 +1,12 @@
+<template>
+    <div style="width: 300px; margin: auto; background-color: #d8f5d3; padding: 20px; border-radius: 10px;">
+        <h2 style="color: red;">SCIENTIFIC CALCULATOR</h2>
+        <input type="text" value={currentValue} readonly style="width: 100%; padding: 10px; font-size: 18px; text-align: right; margin-bottom: 10px;" />
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+            <template for:each={scientificButtons} for:item="btn">
+                <button key={btn} data-value={btn} onclick={handleClick} style="padding: 15px; font-size: 18px;">{btn}</button>
+            </template>
+        </div>
+        <button onclick={handleClose} style="margin-top: 15px; width: 100%; background-color: red; color: white; padding: 10px; font-weight: bold; border: none; border-radius: 5px;">CLOSE</button>
+    </div>
+</template>

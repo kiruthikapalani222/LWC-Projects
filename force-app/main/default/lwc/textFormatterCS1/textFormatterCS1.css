@@ -1,0 +1,20 @@
+.format1 {
+    color: red;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.format2 {
+    color: green;
+    font-size: 24px;
+    font-style: italic;
+    font-family: 'Georgia', serif;
+}
+
+.format3 {
+    color: blue;
+    font-size: 22px;
+    text-decoration: underline;
+    font-family: 'Arial', sans-serif;
+}

@@ -1,0 +1,54 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 06-10-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card title="Quiz APP"> 
+        <div class="slds-p-around_medium">    
+
+        <!-- Start Screen -->
+        <template if:true={showStartScreen}>
+            <div class="slds-m-around_medium slds-theme_alert-texture slds-p-around_medium" style="border-radius: 10px; background-color: #f5e6f7;">
+                <lightning-input label="Name" value={playerName} onchange={handleNameChange}></lightning-input>
+                <lightning-input label="Email" value={email} onchange={handleEmailChange}></lightning-input>
+                <lightning-button variant="success" label="Start Quiz" onclick={startQuiz} class="slds-m-top_medium"></lightning-button>
+            </div>
+        </template>
+
+        <!-- Quiz Modal -->
+        <template if:true={showQuiz}>
+            <div class="quiz-modal">
+                <h2>Hello, {playerName}</h2>
+                <div class="slds-m-vertical_small">Time: <span style="background-color: yellow; padding: 2px 6px;">{formattedTime}</span> | Score: {score} points</div>
+                <div class="slds-box slds-m-vertical_small">
+                    <p><strong>{currentQuestion.question}</strong></p>
+                    <template for:each={currentQuestion.options} for:item="opt">
+                        <lightning-input type="checkbox" key={opt} label={opt} onchange={handleAnswer} disabled={optionSelected}></lightning-input>
+                    </template>
+                </div>
+                <div class="slds-m-top_small">
+                    <lightning-button label="Prev" onclick={prevQuestion} disabled={isFirst}></lightning-button>
+                    <lightning-button label="Next" onclick={nextQuestion} disabled={isLast}></lightning-button>
+                    <lightning-button variant="destructive" label="Finish" onclick={finishQuiz} class="slds-m-left_small"></lightning-button>
+                </div>
+            </div>
+        </template>
+
+        <!-- Result Modal -->
+        <template if:true={showResult}>
+            <div class="slds-p-around_medium slds-theme_shade" style="border-radius: 10px;">
+                <h2>🎉 Congratulations {playerName} 🎉</h2>
+                <div class="slds-box slds-theme_alert-texture slds-m-around_small">
+                    <p><strong>Your Score:</strong> {score}</p>
+                    <p><strong>Time Taken:</strong> {formattedTime} secs</p>
+                </div>
+                <lightning-button variant="success" label="Play Again" onclick={restartQuiz} class="slds-m-right_small"></lightning-button>
+                <lightning-button variant="destructive" label="Close" onclick={closeResult}></lightning-button>
+            </div>
+        </template>
+    </div>
+    </lightning-card>
+</template>

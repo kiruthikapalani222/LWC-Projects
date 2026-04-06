@@ -1,0 +1,28 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 05-26-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+     <lightning-card title="COURSE CHECKER">
+        <div class="slds-p-around_medium slds-text-align_center">
+         <div>
+            <lightning-radio-group name="COURSE CHECKER HERE"
+                          label="COURSE CHECKER HERE"
+                          options={courses}
+                          value={value}
+                          type="radio"
+                          onchange={handleCourseChange}>
+                        </lightning-radio-group>
+         </div>
+   <template lwc:if={isApexChosen}>
+       <p class="slds-text-color_success slds-m-top_medium">  ✅ APEX course is chosen.</p>
+    </template>
+    <template lwc:else>
+       <p class="slds-text-color_error slds-m-top_medium"> ❌ APEX course is not chosen.</p>
+    </template> 
+    </div>  
+</lightning-card>    
+</template>

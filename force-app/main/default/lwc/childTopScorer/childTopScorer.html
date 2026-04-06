@@ -1,0 +1,17 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 05-28-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <template if:true={players}>
+    <template if:true={topPlayer}>
+      <p class="slds-text-color_success slds-text-heading_small">{topPlayer.name} with score {topPlayer.score}</p>
+    </template>
+    <template if:false={topPlayer}>
+      <p class="slds-text-color_weak">Player Name with Score</p>
+    </template>
+  </template>
+</template>

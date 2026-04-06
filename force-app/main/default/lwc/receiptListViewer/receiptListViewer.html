@@ -1,0 +1,11 @@
+<!-- receiptListViewer.html -->
+<template>
+    <lightning-card title="Receipts" icon-name="custom:custom63">
+        <lightning-datatable
+            key-field="Id"
+            data={receipts}
+            columns={columns}
+            hide-checkbox-column="true">
+        </lightning-datatable>
+    </lightning-card>
+</template>

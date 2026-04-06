@@ -1,0 +1,53 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 06-24-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card title="Email to Others">
+        <div class="slds-p-around_medium">
+
+            <lightning-combobox
+                name="from"
+                label="From"
+                value={fromAddress}
+                placeholder="Select From Address"
+                options={fromAddressOptions}
+                onchange={handleFromChange}>
+            </lightning-combobox>
+
+            <lightning-input
+                type="email"
+                label="Email"
+                value={toAddress}
+                onchange={handleEmailChange}
+                class="slds-m-top_small">
+            </lightning-input>
+
+            <lightning-input
+                type="text"
+                label="Subject"
+                value={subject}
+                onchange={handleSubjectChange}
+                class="slds-m-top_small">
+            </lightning-input>
+
+            <lightning-textarea
+                label="Mail Body"
+                value={body}
+                onchange={handleBodyChange}
+                class="slds-m-top_small">
+            </lightning-textarea>
+
+            <lightning-button
+                label="Send Email"
+                variant="brand"
+                class="slds-m-top_medium"
+                onclick={handleSend}>
+            </lightning-button>
+
+        </div>
+    </lightning-card>
+</template>

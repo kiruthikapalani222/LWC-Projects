@@ -1,0 +1,37 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 05-30-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card title="INDIAN MONUMENTS">
+        <div class="slds-p-around_medium slds-theme_default ">
+    <lightning-button 
+    label="Indian monuments"
+    variant="success"
+     onclick={handleOpenModal}>
+    </lightning-button>
+
+    <div class="slds-m-top_medium">
+    <h3 class="slds-text-heading_small">My Favourite Spots</h3>
+        <template if:true={selectedSpots.length}>
+            <template for:each={selectedSpots} for:item="spot">
+                <p key={spot} class="slds-text-color_brand slds-text-title_bold">{spot}</p>
+            </template>
+        </template>
+        </div>
+        <div>
+        <template if:false={selectedSpots.length}>
+            <p class="slds-text-body_regular">NO Favourite spots Chosen</p>
+        </template>
+        </div>
+
+    <template lwc:if={showModal}>
+     <c-child-to-parent-child onclosemodal={handleCloseModal}
+     onselectedspots={handleSelectedSpots}></c-child-to-parent-child>
+    </template>
+        </div>
+        </lightning-card>
+</template>

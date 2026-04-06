@@ -1,0 +1,29 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 06-13-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card title="Object Information">
+        <template if:true={objectInfo}>
+            <div class="slds-m-around_medium">
+                <p><b>Object API Name:</b> {objectApiName}</p>
+                <p><b>Total Fields:</b> {totalFields}</p>
+                <p><b>Custom Fields:</b> {customFieldsCount}</p>
+                <p><b>Picklist Fields:</b> {picklistFieldsCount}</p>
+                <p><b>Record Types:</b> {recordTypeCount}</p>
+                <p><b>Field API Names:</b></p>
+                <ul>
+                    <template for:each={fieldApiNames} for:item="fieldApi">
+                        <li key={fieldApi}>{fieldApi}</li>
+                    </template>
+                </ul>
+            </div>
+        </template>
+        <template if:true={error}>
+            <p class="slds-text-color_error">Error: {error}</p>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,32 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 05-21-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card title = "JAVASCRIPT SYMBOL MEANING" icon-name="utility : info">
+        <div class = "slds-p-around_medium">
+            <lightning-input 
+            label = "ENTER A JAVASCRIPT SYMBOL"
+            value = {inputSymbol}
+            onchange={handleInputChange}
+            placeholder="e.g.,%,{}, [], =>, !, ===, ==, ||, &&">
+            </lightning-input>
+
+            <lightning-button 
+            label="check Meaning"
+            variant="brand"
+            class="slds-m-top_small"
+            onclick={checkSymbolMeaning}>
+            </lightning-button>      
+
+           <template if:true={description}> 
+          <div class="slds-m-top_medium slds-box slds-theme_default">
+          {description}
+          </div>
+        </template>
+    </div>
+    </lightning-card>  
+</template>

@@ -1,0 +1,8 @@
+<!-- receiptModalLauncher.html -->
+<template>
+    <lightning-button label="Add Receipt" onclick={openModal} class="slds-m-around_medium"></lightning-button>
+
+    <template lwc:if={showModal}>
+        <c-receipt-modal-form contact-id={recordId} onsuccess={handleSuccess} oncancel={closeModal}></c-receipt-modal-form>
+    </template>
+</template>

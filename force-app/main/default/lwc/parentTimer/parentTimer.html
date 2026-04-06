@@ -1,0 +1,44 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 05-28-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+  <lightning-card icon-name="utility:clock">
+        <!-- Custom red bold title using header slot -->
+        <h2 slot="title" style="color: red; font-weight: bold;">Parent Component</h2>
+
+        <div style="border: 1px solid gray; padding: 10px;">
+    
+    <div class="slds-m-around_medium">
+        <div class="slds-grid">
+     <lightning-button
+     class="slds-col"
+     label="start"
+     variant="success"
+     onclick={handlestartclick}>
+    </lightning-button>
+
+    <lightning-button
+     class="slds-col"
+     label="stop"
+     variant="destructive"
+     onclick={handlestopclick}>
+    </lightning-button>
+
+    <lightning-button
+     class="slds-col"
+     label="Reset"
+     variant="brand"
+     onclick={handleresetclick}>
+    </lightning-button>
+     </div>
+
+
+     <c-child-timer lwc:ref="child"> </c-child-timer>
+    </div>  
+    </div>
+    </lightning-card>   
+</template>

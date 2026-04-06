@@ -1,0 +1,22 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 06-12-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+ <lightning-card title="Case Details">
+        <div class="slds-p-around_medium">
+            <lightning-record-form
+                record-id={recordId}
+                object-api-name="Case"
+                columns="2"
+                mode="edit"
+                fields={fields}
+                onsuccess={handleSuccess}>
+                <!-- onerror={handleError}> -->
+            </lightning-record-form>
+        </div>
+    </lightning-card>   
+</template>

@@ -1,0 +1,50 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 05-23-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+   <lightning-card title="LOGIN OPTIONS" icon-name="custom:custom14">
+        <div class="slds-m-around_medium">
+            <!-- Checkbox to toggle Login Form -->
+            <lightning-input type="checkbox" label="Members Login" class="loginCheck" onchange={handleLoginCheckbox} checked={showLogin} ></lightning-input>
+
+            <!-- Checkbox to toggle Registration Form -->
+            <lightning-input type="checkbox" label="New member signin" class="signinCheck" onchange={handleRegisterCheckbox} checked={showRegister}></lightning-input>
+            <div> 
+              <p style="color:rgb(78, 127, 5)">complete Registration by choosing any one option</p>
+              </div>
+            <!-- Login Form -->
+             
+             <lightning-card title="LOGIN CREDENTIALS" >
+            <div class="slds-m-around_medium  slds-box">
+            <template lwc:if={showLogin}>
+                <lightning-input label="Login" value={loginUsername} onchange={handleLoginUsernameChange}></lightning-input>
+                <lightning-input label="Password" type="password" value={loginPassword} onchange={handleLoginPasswordChange}></lightning-input>
+                <lightning-button label="Login" onclick={handleLogin}></lightning-button>
+                <template lwc:if={loginError}>
+                    <p style="color:red;">INVALID PASSWORD ATTEMPT</p>
+                </template>
+            </template>
+           </div>
+             </lightning-card>
+
+         <lightning-card title="NEW MEMBER SIGNIN" >
+        <div class="slds-m-around_medium  slds-box">
+           
+            <template lwc:if={showRegister}>
+                <lightning-input label="Name" value={registerName} onchange={handleRegisterNameChange}></lightning-input>
+                <lightning-input label="Email" type="email" value={registerEmail} onchange={handleRegisterEmailChange}></lightning-input>
+                <lightning-button label="Register" onclick={handleRegister}></lightning-button>
+                <template lwc:if={registerError}>
+                    <p style="color:red;">Please enter both USERNAME and EMAIL for successful registration.</p>
+                </template>
+            </template>
+            </div>
+           </lightning-card>
+        </div>
+    </lightning-card> 
+    
+</template>

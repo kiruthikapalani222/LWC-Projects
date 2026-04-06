@@ -1,0 +1,21 @@
+<template>
+    <lightning-card title="Weather Verification">
+
+        <div class="slds-p-around_medium">
+
+            <lightning-button
+                label="Verify Weather"
+                variant="brand"
+                onclick={handleVerifyWeather}>
+            </lightning-button>
+
+            <template if:true={weatherResult}>
+                <p class="slds-m-top_medium">
+                    Weather Condition: {weatherResult}
+                </p>
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>

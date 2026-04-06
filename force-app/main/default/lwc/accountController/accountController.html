@@ -1,0 +1,37 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 06-16-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card title="Filter Accounts by Rating">
+        <div class="slds-m-around_medium">
+            <lightning-combobox
+                name="rating"
+                label="Rating"
+                placeholder="Select Rating"
+                options={ratingOptions}
+                value={selectedRating}
+                onchange={handleRatingChange}>
+            </lightning-combobox>
+
+            <template if:true={accounts}>
+                <div class="slds-box slds-m-top_medium">
+                    <template for:each={accounts} for:item="acc">
+                        <div key={acc.Id} class="slds-m-bottom_small">
+                            <p><strong>Name :</strong> {acc.Name}</p>
+                            <p><strong>Rating :</strong> {acc.Rating}</p>
+                            <hr />
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <template if:true={error}>
+                <p class="slds-text-color_error">Error: {error.body.message}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
